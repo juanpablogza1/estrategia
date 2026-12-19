@@ -3,7 +3,7 @@
   "short_name": "Estrategia",
   "description": "Compras, plantas y decisiones estratégicas de Tenaris y Ternium, y cómo aplicarlas en Prolamsa.",
   "lang": "es",
-  "start_url": "./#/inicio",
+  "start_url": "./#inicio",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

@@ -33,7 +33,7 @@
     state.view = v;
     document.querySelectorAll('.view').forEach(function (x) { x.classList.toggle('on', x.id === 'v-' + v); });
     document.querySelectorAll('[data-go]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-go') === v); });
-    if (!noHash) history.replaceState(null, '', '#/' + v);
+    if (!noHash) { try { history.replaceState(null, '', '#' + v); } catch (e) {} }
     window.scrollTo(0, 0);
     if (v === 'numeros') drawCharts();
     if (v === 'mapa') drawMap();
@@ -478,18 +478,18 @@
     $('#scrim').addEventListener('click', closeSheet);
     $('#btn-src').addEventListener('click', openSources);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
-    var h = (location.hash || '').replace('#/', '');
+    var h = (location.hash || '').replace(/^#\/?/, '');
     var ok = NAV.some(function (n) { return n[0] === h; });
     go(ok ? h : 'inicio', !ok);
     window.addEventListener('hashchange', function () {
-      var v = (location.hash || '').replace('#/', '');
+      var v = (location.hash || '').replace(/^#\/?/, '');
       if (v !== state.view && NAV.some(function (n) { return n[0] === v; })) { closeSheet(); go(v, true); }
     });
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (state.view === 'numeros') drawCharts(); if (state.view === 'mapa') drawMap(); if (state.view === 'prolamsa') calc(); }, 150); });
     var deferred = null;
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; $('#btn-inst').style.display = 'grid'; });
     $('#btn-inst').addEventListener('click', function () { if (deferred) { deferred.prompt(); deferred = null; $('#btn-inst').style.display = 'none'; } });
-    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
+    try { if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
   }
   window.App = { open: openEvent, go: go };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
